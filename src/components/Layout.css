@@ -1,0 +1,86 @@
+/* Layout Principal */
+.layout-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+}
+
+.layout-container {
+  flex: 1;
+  padding: 0;
+  margin: 0;
+}
+
+.layout-row {
+  min-height: calc(100vh - 70px); /* Altura total menos header */
+  margin: 0;
+}
+
+.sidebar-col {
+  background-color: #2c3e50;
+  padding: 0;
+  position: relative;
+}
+
+.main-content-col {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background-color: #f8f9fa;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: #ffffff;
+  margin: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  min-height: calc(100vh - 200px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .layout-row {
+    min-height: auto;
+  }
+  
+  .main-content {
+    margin: 0.5rem;
+    padding: 1rem;
+    min-height: calc(100vh - 150px);
+  }
+  
+  .sidebar-col {
+    position: static;
+  }
+}
+
+@media (max-width: 576px) {
+  .main-content {
+    margin: 0.25rem;
+    padding: 0.75rem;
+    border-radius: 4px;
+  }
+}
+
+/* Animaciones suaves */
+.main-content {
+  transition: all 0.3s ease;
+}
+
+.layout-wrapper {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
